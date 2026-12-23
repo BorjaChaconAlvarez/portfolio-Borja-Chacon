@@ -40,6 +40,7 @@ export class Hero {
   private readonly opening = viewChild.required<ElementRef<HTMLElement>>('opening');
   private wind: Wind | null = null;
   private stillDrawn = false;
+  private level = 1;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -80,7 +81,8 @@ export class Hero {
     const box = imageBox(clientWidth, clientHeight, name.offsetTop + name.offsetHeight);
     const style = this.image().nativeElement.style;
     for (const side of ['left', 'top', 'width', 'height'] as const) style[side] = `${box[side]}px`;
-    this.wind?.resize(clientWidth, clientHeight, box);
+    this.wind?.resize(clientWidth, clientHeight, box, this.ambient.quality.level);
+    this.level = this.ambient.quality.level;
     this.stillDrawn = false;
   }
 
@@ -90,7 +92,10 @@ export class Hero {
     const { reduced, seconds, gust } = this.ambient;
     const progress = reduced ? 0 : clamp(-top / (height - innerHeight));
 
-    if (!reduced || !this.stillDrawn) {
+    // Cuando el corte ya ha tapado la ilustración, no se dibuja.
+    const covered = progress > 0.8;
+    if (!covered && (!reduced || !this.stillDrawn)) {
+      if (this.level !== this.ambient.quality.level) this.layout();
       this.wind?.draw(seconds, gust, 1.02 + progress * 0.5);
       this.stillDrawn = !!this.wind;
     }

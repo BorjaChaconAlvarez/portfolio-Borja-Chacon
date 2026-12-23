@@ -11,7 +11,7 @@ import {
 import { ProjectId } from '../core/content';
 import { Ambient } from '../core/ambient';
 import { Theme } from '../core/theme';
-import { SCENES } from './scenes';
+import { Inks, SCENES } from './scenes';
 
 @Component({
   selector: 'app-scene',
@@ -37,6 +37,8 @@ export class Scene {
   private readonly ambient = inject(Ambient);
   private readonly theme = inject(Theme);
   private drawn = '';
+  private inksOf = '';
+  private inks: Inks = { fg: '', bg: '', accent: '' };
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -50,7 +52,7 @@ export class Scene {
       area.bottom < 0 || area.top > innerHeight || area.right < 0 || area.left > innerWidth;
     if (hidden || !area.width) return;
 
-    const density = Math.min(devicePixelRatio || 1, 2);
+    const density = Math.min(devicePixelRatio || 1, 2) * this.ambient.quality.level;
     const width = Math.round(area.width * density);
     const height = Math.round(area.height * density);
     const key = [width, height, this.theme.current(), this.project()].join();
@@ -62,8 +64,12 @@ export class Scene {
     }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const style = getComputedStyle(canvas);
-    const ink = (name: string) => style.getPropertyValue(name).trim();
+    if (this.inksOf !== this.theme.current()) {
+      this.inksOf = this.theme.current();
+      const style = getComputedStyle(canvas);
+      const ink = (name: string) => style.getPropertyValue(name).trim();
+      this.inks = { fg: ink('--fg'), bg: ink('--bg'), accent: ink('--accent') };
+    }
     ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.clearRect(0, 0, area.width, area.height);
     ctx.lineJoin = 'round';
@@ -73,7 +79,7 @@ export class Scene {
       height: area.height,
       time: this.ambient.reduced ? 2 : this.ambient.seconds,
       pointer: this.ambient.pointer,
-      inks: { fg: ink('--fg'), bg: ink('--bg'), accent: ink('--accent') },
+      inks: this.inks,
     });
   }
 }

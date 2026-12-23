@@ -265,8 +265,9 @@ function cowmap({ ctx, width, height, time, pointer, inks }: Stage) {
   const see = camera(width * 0.5, height * 0.6, scale, yaw, 0.78 + pointer.y * 0.2, 7);
   const ground = (x: number, z: number) =>
     see([x, -Math.max(-0.55, hills(x + time * 0.12, z)) * 0.62, z]);
-  const rows = 30;
-  const steps = 44;
+  const small = width < 600;
+  const rows = small ? 20 : 30;
+  const steps = small ? 28 : 44;
 
   for (let row = 0; row <= rows; row++) {
     const z = 2.6 - (row * 5.2) / rows;

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { clamp } from './motion';
+import { Quality } from './quality';
 
 /** Un único bucle de animación para toda la página, con el puntero y la fuerza del viento. */
 @Injectable({ providedIn: 'root' })
@@ -8,6 +9,7 @@ export class Ambient {
   gust = 0;
   seconds = 0;
   reduced = false;
+  readonly quality = new Quality();
 
   private readonly target = { x: 0, y: 0 };
   private readonly listeners = new Set<() => void>();
@@ -44,6 +46,7 @@ export class Ambient {
   }
 
   private readonly tick = (now: number) => {
+    if (this.seconds) this.quality.sample(now - this.seconds * 1000);
     this.seconds = now / 1000;
     const speed = Math.abs(scrollY - this.lastScroll) / 60;
     this.lastScroll = scrollY;

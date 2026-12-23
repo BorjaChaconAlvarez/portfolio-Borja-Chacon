@@ -53,7 +53,7 @@ void main() {
 }`;
 
 export interface Wind {
-  resize(width: number, height: number, box: Box): void;
+  resize(width: number, height: number, box: Box, quality: number): void;
   draw(seconds: number, gust: number, zoom: number): void;
   destroy(): void;
 }
@@ -94,8 +94,8 @@ export function createWind(canvas: HTMLCanvasElement, image: HTMLImageElement): 
   const [view, box, time, gust, zoom] = ['view', 'box', 'time', 'gust', 'zoom'].map(uniform);
 
   return {
-    resize(width, height, area) {
-      const density = Math.min(devicePixelRatio || 1, 1.5);
+    resize(width, height, area, quality) {
+      const density = Math.min(devicePixelRatio || 1, 1.5) * quality;
       canvas.width = Math.round(width * density);
       canvas.height = Math.round(height * density);
       gl.viewport(0, 0, canvas.width, canvas.height);
