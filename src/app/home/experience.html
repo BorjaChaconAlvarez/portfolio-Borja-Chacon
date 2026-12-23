@@ -1,0 +1,17 @@
+<section id="experience" class="block wide">
+  <h2>{{ language.texts().experience }}</h2>
+  @for (job of jobs; track job.company; let current = $first) {
+    <article [class.current]="current">
+      <div>
+        <h3>{{ job.company }}</h3>
+        <span>{{ language.pick(job.period) }}</span>
+      </div>
+      <div>
+        <b>{{ language.pick(job.role) }}</b>
+        @if (job.description; as description) {
+          <p>{{ language.pick(description) }}</p>
+        }
+      </div>
+    </article>
+  }
+</section>

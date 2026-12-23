@@ -1,0 +1,118 @@
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 7fr)) minmax(0, 10fr);
+  gap: 1rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: 250px;
+  padding: clamp(1.4rem, 2.4vw, 2.2rem);
+  overflow: hidden;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--fg) 7%, var(--bg));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--x, -400px) var(--y, -400px),
+      color-mix(in srgb, var(--accent) 34%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  span {
+    color: var(--muted);
+  }
+}
+
+h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+  line-height: 1.06;
+}
+
+.main {
+  grid-column: span 2;
+
+  h3 {
+    font-size: clamp(1.6rem, 2.9vw, 2.7rem);
+  }
+}
+
+.github {
+  grid-row: span 2;
+  background: var(--accent);
+  color: var(--bg);
+
+  &::before {
+    display: none;
+  }
+
+  h3 {
+    font-size: clamp(1.6rem, 2.9vw, 2.7rem);
+  }
+
+  a {
+    display: block;
+    padding: 1rem 0;
+    border-top: 2px solid var(--bg);
+
+    &:focus-visible {
+      outline-color: var(--bg);
+    }
+
+    &:hover b {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.14em;
+    }
+  }
+
+  b {
+    display: block;
+    font:
+      700 clamp(1.6rem, 2.6vw, 2.3rem) / 1.15 Bricolage,
+      sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  small {
+    display: block;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    grid-column: auto;
+  }
+
+  .github {
+    grid-row: auto;
+    order: 1;
+  }
+
+  .tile {
+    min-height: 190px;
+  }
+}

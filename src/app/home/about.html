@@ -1,0 +1,12 @@
+<section id="about" class="block wide">
+  <h2>{{ language.texts().about }}</h2>
+  <div class="text" #text>
+    @for (words of paragraphs(); track $index) {
+      <p>
+        @for (word of words; track $index) {
+          <span>{{ word }}&#32;</span>
+        }
+      </p>
+    }
+  </div>
+</section>

@@ -1,0 +1,32 @@
+<section id="skills" class="block wide">
+  <h2>{{ language.texts().skills }}</h2>
+  <p class="answer" aria-live="polite">
+    @if (chosen(); as item) {
+      <b>{{ item.tech }}.</b> {{ language.texts().usedIn }} {{ places() }}.
+    } @else {
+      {{ language.texts().skillsHint }}
+    }
+  </p>
+  @for (group of groups; track group.name.es) {
+    <div class="group">
+      <h3>{{ language.pick(group.name) }}</h3>
+      <ul>
+        @for (item of group.items; track item.tech) {
+          <li>
+            @if (item.places.length) {
+              <button
+                type="button"
+                [attr.aria-pressed]="chosen()?.tech === item.tech"
+                (click)="choose(item)"
+              >
+                {{ item.tech }}
+              </button>
+            } @else {
+              {{ item.tech }}
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</section>

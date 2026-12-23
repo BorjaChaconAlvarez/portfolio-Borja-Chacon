@@ -1,0 +1,37 @@
+<article class="wide">
+  <a class="link" routerLink="/" fragment="projects">{{ language.texts().projects }}</a>
+  <h1>{{ project().name }}</h1>
+  <p class="summary">{{ language.pick(project().summary) }}</p>
+  <app-scene [project]="project().id" />
+  <div class="details">
+    <section>
+      <h2>{{ language.texts().what }}</h2>
+      <p>{{ language.pick(project().what) }}</p>
+    </section>
+    <section>
+      <h2>{{ language.texts().how }}</h2>
+      <p>{{ language.pick(project().how) }}</p>
+    </section>
+    @if (project().learned; as learned) {
+      <section>
+        <h2>{{ language.texts().learned }}</h2>
+        <p>{{ language.pick(learned) }}</p>
+      </section>
+    }
+    <section>
+      <h2>{{ language.texts().builtWith }}</h2>
+      <p>{{ project().tech.join(', ') }}</p>
+      @if (project().isPublic) {
+        <a class="button" [href]="github + '/' + project().name" target="_blank" rel="noopener">{{
+          language.texts().code
+        }}</a>
+      } @else {
+        <p class="private">{{ language.texts().private }}</p>
+      }
+    </section>
+  </div>
+</article>
+<a class="next wide" [routerLink]="['/proyectos', next().id]">
+  <span>{{ language.texts().next }}</span>
+  <b>{{ next().name }}</b>
+</a>

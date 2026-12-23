@@ -1,0 +1,40 @@
+<section class="stage" #stage>
+  <div class="pin">
+    <div class="sky" #sky>
+      <img #image src="images/samurai.webp" alt="" width="1920" height="960" fetchpriority="high" />
+      <canvas #canvas aria-hidden="true" hidden></canvas>
+      <div class="intro wide" #intro>
+        <h1 #name aria-label="Borja Chacón">
+          @for (word of words; track word.start) {
+            <span class="word" aria-hidden="true">
+              @for (letter of word.letters; track $index) {
+                <span class="letter"
+                  ><i [style.--i]="word.start + $index">{{ letter }}</i></span
+                >
+              }
+              @if ($last) {
+                <span class="letter point"><i style="--i: 11">.</i></span>
+              }
+            </span>
+          }
+        </h1>
+        <p>
+          <b>{{ language.texts().role }}</b>
+          {{ language.texts().currentJob }}
+        </p>
+        <div class="actions">
+          <a class="button" href="./#contact" (click)="write($event)">{{
+            language.texts().write
+          }}</a>
+          <a class="button plain" [href]="cvFile" target="_blank" rel="noopener">{{
+            language.texts().cv
+          }}</a>
+        </div>
+      </div>
+    </div>
+    <div class="cut" #cut></div>
+    <div class="opening wide" #opening>
+      <p>{{ language.texts().tagline }}</p>
+    </div>
+  </div>
+</section>

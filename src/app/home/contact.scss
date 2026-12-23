@@ -1,0 +1,67 @@
+section {
+  margin-top: clamp(5rem, 11vw, 10rem);
+  padding-block: calc(12vw + 3rem) clamp(3rem, 8vw, 6rem);
+  background: var(--accent);
+  color: var(--bg);
+  clip-path: polygon(0 12vw, 100% 0, 100% 100%, 0 100%);
+}
+
+h2 {
+  margin: 0 0 2.5rem -0.04em;
+  font-size: clamp(3rem, 15.4vw, 15rem);
+  white-space: nowrap;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 900px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.95rem;
+}
+
+input,
+textarea {
+  padding-inline: 0;
+  border-width: 0 0 3px;
+  border-color: var(--bg);
+}
+
+.button {
+  justify-self: start;
+  background: var(--bg);
+  color: var(--fg);
+
+  &:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+}
+
+:focus-visible {
+  outline-color: var(--bg);
+}
+
+p {
+  display: flex;
+  gap: 1.6rem;
+  margin-top: 1.5rem;
+}
+
+.link:hover {
+  color: inherit;
+  text-decoration-thickness: 4px;
+}
+
+@media (max-width: 640px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,22 @@
+<section id="contact" class="wide">
+  <h2>{{ language.texts().letsTalk }}</h2>
+  <form action="https://formsubmit.co/borjamarin776@gmail.com" method="POST">
+    <label
+      >{{ language.texts().name }}
+      <input name="name" autocomplete="name" required />
+    </label>
+    <label
+      >{{ language.texts().email }}
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+    <label class="full"
+      >{{ language.texts().message }}
+      <textarea name="message" rows="4" required></textarea>
+    </label>
+    <button class="button">{{ language.texts().send }}</button>
+  </form>
+  <p>
+    <a class="link" [href]="github" target="_blank" rel="noopener">GitHub</a>
+    <a class="link" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</section>

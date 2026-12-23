@@ -1,0 +1,33 @@
+<dialog #dialog [attr.aria-label]="language.texts().search" (click)="closeOutside($event)">
+  <input
+    #field
+    role="combobox"
+    aria-expanded="true"
+    aria-controls="options"
+    autocomplete="off"
+    autofocus
+    [attr.aria-label]="language.texts().searchPlaceholder"
+    [attr.aria-activedescendant]="results().length ? 'option-' + selected() : null"
+    [placeholder]="language.texts().searchPlaceholder"
+    [value]="query()"
+    (input)="type(field.value)"
+    (keydown.arrowDown)="move($event, 1)"
+    (keydown.arrowUp)="move($event, -1)"
+    (keydown.enter)="$event.preventDefault(); choose(results()[selected()])"
+  />
+  <ul id="options" role="listbox" [attr.aria-label]="language.texts().search">
+    @for (option of results(); track option.label; let i = $index) {
+      <li
+        role="option"
+        [id]="'option-' + i"
+        [attr.aria-selected]="i === selected()"
+        (click)="choose(option)"
+      >
+        {{ option.label }}<span>{{ option.kind }}</span>
+      </li>
+    }
+  </ul>
+  @if (!results().length) {
+    <p>{{ language.texts().searchEmpty }}</p>
+  }
+</dialog>

@@ -1,0 +1,32 @@
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: clamp(1.7rem, 4vw, 3.5rem);
+  line-height: 1.02;
+}
+
+span {
+  color: var(--muted);
+}
+
+.current {
+  border-top: 3px solid var(--accent);
+
+  span {
+    font-weight: 700;
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 800px) {
+  article {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}

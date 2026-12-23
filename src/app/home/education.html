@@ -1,0 +1,31 @@
+<section class="block wide">
+  <h2>{{ language.texts().education }}</h2>
+  <div class="mosaic" (pointermove)="follow($event)">
+    <article class="tile main">
+      <span>{{ main.center }}, {{ language.pick(main.period) }}</span>
+      <h3>{{ language.pick(main.name) }}</h3>
+    </article>
+    <article class="tile github">
+      <h3>GitHub</h3>
+      <ul>
+        @for (project of repositories; track project.id) {
+          <li>
+            <a [href]="github + '/' + project.name" target="_blank" rel="noopener">
+              <b>{{ project.name }}</b>
+              {{ project.tech.join(', ') }}
+              @if (updated()[project.name]; as date) {
+                <small>{{ language.texts().updated }}: {{ date | date: 'dd/MM/yyyy' }}</small>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </article>
+    @for (study of others; track study.center) {
+      <article class="tile">
+        <span>{{ study.center }}, {{ language.pick(study.period) }}</span>
+        <h3>{{ language.pick(study.name) }}</h3>
+      </article>
+    }
+  </div>
+</section>

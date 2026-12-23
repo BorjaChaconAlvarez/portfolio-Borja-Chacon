@@ -1,0 +1,48 @@
+<header class="wide" [class.scrolled]="scrolled()" [class.on-drawing]="onDrawing()">
+  <b>Borja Chacón Álvarez</b>
+  <nav class="pill" [attr.aria-label]="language.texts().mainMenu">
+    @for (section of sections; track section) {
+      <a
+        [href]="'./#' + section"
+        [attr.aria-current]="active() === section ? 'true' : null"
+        (click)="goTo($event, section)"
+        >{{ language.texts()[section] }}</a
+      >
+    }
+  </nav>
+  <div class="pill tools">
+    <button
+      type="button"
+      class="find"
+      [attr.aria-label]="language.texts().search"
+      (click)="palette.open()"
+    >
+      <svg viewBox="0 0 24 24" width="18" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.5 15.5 5 5" />
+      </svg>
+      <span>{{ language.texts().search }}</span>
+    </button>
+    <button
+      type="button"
+      class="lang"
+      [attr.aria-label]="language.texts().changeLanguage"
+      (click)="language.toggle()"
+    >
+      <b>{{ language.current() === 'es' ? 'ES' : 'EN' }}</b> /
+      {{ language.current() === 'es' ? 'EN' : 'ES' }}
+    </button>
+    <button
+      #themeButton
+      type="button"
+      [attr.aria-label]="language.texts().theme"
+      (click)="toggleTheme(themeButton)"
+    >
+      <svg viewBox="0 0 24 24" width="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path class="solid" d="M12 3a9 9 0 0 1 0 18Z" />
+      </svg>
+    </button>
+  </div>
+</header>
+<app-palette #palette />

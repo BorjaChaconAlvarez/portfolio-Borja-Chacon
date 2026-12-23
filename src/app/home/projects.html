@@ -1,0 +1,38 @@
+<section id="projects" #section [style.--steps]="projects.length - 1">
+  <div class="viewport">
+    <h2 class="wide">{{ language.texts().projects }}</h2>
+    <div class="track wide" #track>
+      @for (project of projects; track project.id; let i = $index) {
+        <article (focusin)="reveal($event, i)">
+          <h3>{{ project.name }}</h3>
+          <div class="row">
+            <a
+              class="picture"
+              [routerLink]="['/proyectos', project.id]"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <app-scene [project]="project.id" />
+            </a>
+            <div class="text">
+              <small
+                >{{ project.tech.join(', ') }}.
+                {{ project.isPublic ? language.texts().public : language.texts().private }}.</small
+              >
+              <p>{{ language.pick(project.summary) }}</p>
+              <a
+                class="button"
+                [routerLink]="['/proyectos', project.id]"
+                [attr.aria-label]="language.texts().viewProject + ': ' + project.name"
+                >{{ language.texts().viewProject }}</a
+              >
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="wide">
+      <div class="bar"><i #bar></i></div>
+    </div>
+  </div>
+</section>

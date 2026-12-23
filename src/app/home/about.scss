@@ -1,0 +1,23 @@
+.text {
+  max-width: min(100%, 68rem);
+  font-family: Bricolage, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+p {
+  font-size: clamp(1.6rem, 4.3vw, 3.9rem);
+  line-height: 1.14;
+
+  + p {
+    margin-top: 1.4rem;
+  }
+}
+
+span {
+  transition: opacity 0.25s;
+
+  &.dim {
+    opacity: 0.28;
+  }
+}
